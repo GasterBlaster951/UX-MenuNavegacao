@@ -1,0 +1,121 @@
+/* --- GERAL E VARIÁVEIS DE COR --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+:root {
+  --silver-gradient: linear-gradient(180deg, #e0e0e0 0%, #c0c0c0 100%);
+  --executive-blue: #0a2540;
+  --gold-accent: #c9a445;
+  --light-background: #f0f2f5;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Garante que o body ocupe a altura toda */
+  font-family: 'Lato', sans-serif;
+  background-color: var(--light-background);
+  color: #333;
+}
+
+/* --- MENU DE NAVEGAÇÃO FIXO --- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0.5rem 2rem;
+  box-sizing: border-box;
+  background: var(--silver-gradient);
+  border-bottom: 1px solid #a0a0a0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  margin: 0 10px;
+}
+
+.nav li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  color: var(--executive-blue);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: color 0.3s ease-in-out;
+}
+
+/* Efeitos de hover e focus (permanecem os mesmos) */
+.nav li a::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background-color: var(--gold-accent);
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav li a:hover { color: #555; }
+.nav li a:hover::after { width: 70%; }
+.nav li a:focus {
+  outline: 2px solid var(--gold-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+/* --- CONTAINER DO CONTEÚDO PRINCIPAL (PARA CENTRALIZAÇÃO) --- */
+.main-content {
+  /* Ocupa a altura total da tela */
+  height: 100vh; 
+  /* Usa Flexbox para centralizar seu conteúdo (h1 e main) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2rem; /* Evita que o conteúdo cole nas laterais */
+  box-sizing: border-box;
+}
+
+h1 {
+  text-align: center;
+  color: var(--executive-blue);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* --- CAIXA DE CONTEÚDO --- */
+.content {
+  width: 100%;
+  max-width: 800px; /* Aumenta a largura máxima para o conteúdo */
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.content h2 {
+  color: var(--executive-blue);
+  font-size: 2rem;
+}
+
+.content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #555;
+}
